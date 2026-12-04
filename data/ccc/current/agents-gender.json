@@ -1,22 +1,22 @@
 [
   {
-    "GENDER": "Male",
-    "TOTAL": "12303",
-    "%_TOTAL": "0.614"
-  },
-  {
     "GENDER": "Female",
-    "TOTAL": "7267",
-    "%_TOTAL": "0.362"
-  },
-  {
-    "GENDER": "Missing or Decline to Answer",
-    "TOTAL": "308",
-    "%_TOTAL": "0.015"
+    "TOTAL": "7277",
+    "%_TOTAL": "0.363"
   },
   {
     "GENDER": "Gender Defined by Agent",
-    "TOTAL": "170",
+    "TOTAL": "166",
     "%_TOTAL": "0.008"
+  },
+  {
+    "GENDER": "Male",
+    "TOTAL": "12297",
+    "%_TOTAL": "0.613"
+  },
+  {
+    "GENDER": "Missing or Decline to Answer",
+    "TOTAL": "309",
+    "%_TOTAL": "0.015"
   }
 ]

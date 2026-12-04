@@ -15,19 +15,19 @@
     "INDUSTRY": "Adult-Use",
     "DBE": "Minority-Owned Business",
     "TOTAL": "183",
-    "PERCENT_TOTAL": "0.0921"
+    "PERCENT_TOTAL": "0.092"
   },
   {
     "INDUSTRY": "Adult-Use",
     "DBE": "Not a DBE",
-    "TOTAL": "1502",
-    "PERCENT_TOTAL": "0.7563"
+    "TOTAL": "1504",
+    "PERCENT_TOTAL": "0.7562"
   },
   {
     "INDUSTRY": "Adult-Use",
     "DBE": "Two or More categories",
     "TOTAL": "132",
-    "PERCENT_TOTAL": "0.0665"
+    "PERCENT_TOTAL": "0.0664"
   },
   {
     "INDUSTRY": "Adult-Use",
@@ -38,8 +38,8 @@
   {
     "INDUSTRY": "Adult-Use",
     "DBE": "Woman-Owned Business",
-    "TOTAL": "106",
-    "PERCENT_TOTAL": "0.0534"
+    "TOTAL": "107",
+    "PERCENT_TOTAL": "0.0538"
   },
   {
     "INDUSTRY": "Medical",

@@ -1,1 +1,2 @@
 {"ts":"2026-05-18T11:48:04.954Z","dataset":"licenses","type":"entity_added","license_number":"MC281970","entity_name":"Canna Provisions Inc"}
+{"ts":"2026-12-04T17:05:54.931Z","dataset":"licenses","type":"field_changed","license_number":"MC281970","entity_name":"Canna Provisions Inc","field":"LIC_EXPIRATION_DATE","old_value":"2026-12-11","new_value":"2027-02-09"}

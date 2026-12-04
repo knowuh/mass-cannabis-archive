@@ -1,38 +1,28 @@
 [
   {
-    "RACE_ETHNICITY": "White",
-    "TOTAL": "12789",
-    "%_TOTAL": "0.638"
-  },
-  {
-    "RACE_ETHNICITY": "Missing or Decline to Answer",
-    "TOTAL": "2273",
-    "%_TOTAL": "0.113"
-  },
-  {
-    "RACE_ETHNICITY": "Hispanic or Latino – Puerto Rican",
-    "TOTAL": "2252",
-    "%_TOTAL": "0.112"
-  },
-  {
-    "RACE_ETHNICITY": "Black or African American",
-    "TOTAL": "1408",
-    "%_TOTAL": "0.07"
-  },
-  {
     "RACE_ETHNICITY": "Agent Identified as Two or More Ethnicities",
-    "TOTAL": "612",
+    "TOTAL": "620",
     "%_TOTAL": "0.031"
   },
   {
+    "RACE_ETHNICITY": "American Indian or Alaska Native",
+    "TOTAL": "47",
+    "%_TOTAL": "0.002"
+  },
+  {
     "RACE_ETHNICITY": "Asian – Asian Indian",
-    "TOTAL": "446",
+    "TOTAL": "448",
     "%_TOTAL": "0.022"
   },
   {
-    "RACE_ETHNICITY": "Some Other Race or Ethnicity",
-    "TOTAL": "146",
-    "%_TOTAL": "0.007"
+    "RACE_ETHNICITY": "Black or African American",
+    "TOTAL": "1417",
+    "%_TOTAL": "0.071"
+  },
+  {
+    "RACE_ETHNICITY": "Hispanic or Latino – Puerto Rican",
+    "TOTAL": "2250",
+    "%_TOTAL": "0.112"
   },
   {
     "RACE_ETHNICITY": "Middle Eastern or North African",
@@ -40,13 +30,23 @@
     "%_TOTAL": "0.002"
   },
   {
-    "RACE_ETHNICITY": "American Indian or Alaska Native",
-    "TOTAL": "46",
-    "%_TOTAL": "0.002"
+    "RACE_ETHNICITY": "Missing or Decline to Answer",
+    "TOTAL": "2270",
+    "%_TOTAL": "0.113"
   },
   {
     "RACE_ETHNICITY": "Native Hawaiian or Other Pacific Islander",
-    "TOTAL": "26",
+    "TOTAL": "25",
     "%_TOTAL": "0.001"
+  },
+  {
+    "RACE_ETHNICITY": "Some Other Race or Ethnicity",
+    "TOTAL": "147",
+    "%_TOTAL": "0.007"
+  },
+  {
+    "RACE_ETHNICITY": "White",
+    "TOTAL": "12775",
+    "%_TOTAL": "0.637"
   }
 ]

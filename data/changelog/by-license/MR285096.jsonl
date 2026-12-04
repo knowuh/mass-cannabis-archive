@@ -1,1 +1,2 @@
 {"ts":"2026-05-18T11:48:04.954Z","dataset":"licenses","type":"entity_added","license_number":"MR285096","entity_name":"Mellow Tiger LLC"}
+{"ts":"2026-12-04T17:05:54.931Z","dataset":"licenses","type":"field_changed","license_number":"MR285096","entity_name":"Mellow Tiger LLC","field":"LIC_EXPIRATION_DATE","old_value":"2027-02-02","new_value":"2027-06-02"}
