@@ -26,3 +26,8 @@ Thumbs.db
 .vscode/
 .history/
 coverage/
+
+# Local working notes, kept out of the public repo
+AGENTS.md
+PLAN.md
+docs/
