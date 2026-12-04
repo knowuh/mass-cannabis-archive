@@ -1,0 +1,1768 @@
+{
+ "source": "Massachusetts DOR, Division of Local Services: Local Tax Option Effective Dates & Rates",
+ "sourceUrl": "https://dls-gw.dor.state.ma.us/reports/rdPage.aspx?rdReport=LocalOptions.Local_Options_Tax",
+ "downloaded": "2026-12-04",
+ "note": "Adopted rates and effective dates only. Not revenue collected.",
+ "rates": [
+  {
+   "municipality": "Abington",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2019-10-01"
+  },
+  {
+   "municipality": "Acton",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Acushnet",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Adams",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-10-01"
+  },
+  {
+   "municipality": "Agawam",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Alford",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Amesbury",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-07-01"
+  },
+  {
+   "municipality": "Amherst",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-07-01"
+  },
+  {
+   "municipality": "Andover",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Arlington",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2020-01-01"
+  },
+  {
+   "municipality": "Ashburnham",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2019-07-01"
+  },
+  {
+   "municipality": "Ashby",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2019-07-01"
+  },
+  {
+   "municipality": "Ashfield",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2020-01-01"
+  },
+  {
+   "municipality": "Ashland",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Athol",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-07-01"
+  },
+  {
+   "municipality": "Attleboro",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-10-01"
+  },
+  {
+   "municipality": "Auburn",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Avon",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Ayer",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-07-01"
+  },
+  {
+   "municipality": "Barnstable",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Barre",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2019-04-01"
+  },
+  {
+   "municipality": "Becket",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2020-01-01"
+  },
+  {
+   "municipality": "Bedford",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Belchertown",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-10-01"
+  },
+  {
+   "municipality": "Bellingham",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Belmont",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-10-01"
+  },
+  {
+   "municipality": "Berkley",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2020-10-01"
+  },
+  {
+   "municipality": "Berlin",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2019-01-01"
+  },
+  {
+   "municipality": "Bernardston",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2022-04-01"
+  },
+  {
+   "municipality": "Beverly",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2023-07-01"
+  },
+  {
+   "municipality": "Billerica",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2020-01-01"
+  },
+  {
+   "municipality": "Blackstone",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-07-01"
+  },
+  {
+   "municipality": "Blandford",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Bolton",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2019-01-01"
+  },
+  {
+   "municipality": "Boston",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-07-01"
+  },
+  {
+   "municipality": "Bourne",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-10-01"
+  },
+  {
+   "municipality": "Boxborough",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2019-10-01"
+  },
+  {
+   "municipality": "Boxford",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Boylston",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Braintree",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Brewster",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-07-01"
+  },
+  {
+   "municipality": "Bridgewater",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2024-07-01"
+  },
+  {
+   "municipality": "Brimfield",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2020-01-01"
+  },
+  {
+   "municipality": "Brockton",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2019-07-01"
+  },
+  {
+   "municipality": "Brookfield",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Brookline",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-07-01"
+  },
+  {
+   "municipality": "Buckland",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-07-01"
+  },
+  {
+   "municipality": "Burlington",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Cambridge",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2019-04-01"
+  },
+  {
+   "municipality": "Canton",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Carlisle",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Carver",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2019-07-01"
+  },
+  {
+   "municipality": "Charlemont",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-10-01"
+  },
+  {
+   "municipality": "Charlton",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2020-04-01"
+  },
+  {
+   "municipality": "Chatham",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Chelmsford",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Chelsea",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-07-01"
+  },
+  {
+   "municipality": "Cheshire",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-10-01"
+  },
+  {
+   "municipality": "Chester",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Chesterfield",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Chicopee",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2019-07-01"
+  },
+  {
+   "municipality": "Chilmark",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Clarksburg",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-10-01"
+  },
+  {
+   "municipality": "Clinton",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-10-01"
+  },
+  {
+   "municipality": "Cohasset",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Colrain",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2020-01-01"
+  },
+  {
+   "municipality": "Concord",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2020-01-01"
+  },
+  {
+   "municipality": "Conway",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-07-01"
+  },
+  {
+   "municipality": "Cummington",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Dalton",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2022-01-01"
+  },
+  {
+   "municipality": "Danvers",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Dartmouth",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2024-01-01"
+  },
+  {
+   "municipality": "Dedham",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Deerfield",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-07-01"
+  },
+  {
+   "municipality": "Dennis",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Dighton",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-10-01"
+  },
+  {
+   "municipality": "Douglas",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2020-01-01"
+  },
+  {
+   "municipality": "Dover",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Dracut",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-10-01"
+  },
+  {
+   "municipality": "Dudley",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2023-07-01"
+  },
+  {
+   "municipality": "Dunstable",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2026-07-01"
+  },
+  {
+   "municipality": "Duxbury",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "East Bridgewater",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "East Brookfield",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2020-01-01"
+  },
+  {
+   "municipality": "East Longmeadow",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Eastham",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-07-01"
+  },
+  {
+   "municipality": "Easthampton",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-07-01"
+  },
+  {
+   "municipality": "Easton",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Edgartown",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Egremont",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2020-04-01"
+  },
+  {
+   "municipality": "Erving",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2020-01-01"
+  },
+  {
+   "municipality": "Essex",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2019-07-01"
+  },
+  {
+   "municipality": "Everett",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Fairhaven",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-07-01"
+  },
+  {
+   "municipality": "Fall River",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-07-01"
+  },
+  {
+   "municipality": "Falmouth",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Fitchburg",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-07-01"
+  },
+  {
+   "municipality": "Florida",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Foxborough",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Framingham",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-10-01"
+  },
+  {
+   "municipality": "Franklin",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-07-01"
+  },
+  {
+   "municipality": "Freetown",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Gardner",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-07-01"
+  },
+  {
+   "municipality": "Aquinnah",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Georgetown",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2019-04-01"
+  },
+  {
+   "municipality": "Gill",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2021-10-01"
+  },
+  {
+   "municipality": "Gloucester",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-07-01"
+  },
+  {
+   "municipality": "Goshen",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Gosnold",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Grafton",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-07-01"
+  },
+  {
+   "municipality": "Granby",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2019-04-01"
+  },
+  {
+   "municipality": "Granville",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Great Barrington",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-10-01"
+  },
+  {
+   "municipality": "Greenfield",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-07-01"
+  },
+  {
+   "municipality": "Groton",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2020-01-01"
+  },
+  {
+   "municipality": "Groveland",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Hadley",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2019-07-01"
+  },
+  {
+   "municipality": "Halifax",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2020-01-01"
+  },
+  {
+   "municipality": "Hamilton",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Hampden",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Hancock",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Hanover",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Hanson",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2024-04-01"
+  },
+  {
+   "municipality": "Hardwick",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2022-01-01"
+  },
+  {
+   "municipality": "Harvard",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-07-01"
+  },
+  {
+   "municipality": "Harwich",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Hatfield",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-10-01"
+  },
+  {
+   "municipality": "Haverhill",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2019-01-01"
+  },
+  {
+   "municipality": "Hawley",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Heath",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Hingham",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Hinsdale",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2020-01-01"
+  },
+  {
+   "municipality": "Holbrook",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Holden",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Holland",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Holliston",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Holyoke",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-07-01"
+  },
+  {
+   "municipality": "Hopedale",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-07-01"
+  },
+  {
+   "municipality": "Hopkinton",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Hubbardston",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2019-10-01"
+  },
+  {
+   "municipality": "Hudson",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-07-01"
+  },
+  {
+   "municipality": "Hull",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-07-01"
+  },
+  {
+   "municipality": "Huntington",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Ipswich",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Kingston",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2019-10-01"
+  },
+  {
+   "municipality": "Lakeville",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-10-01"
+  },
+  {
+   "municipality": "Lancaster",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Lanesborough",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2019-01-01"
+  },
+  {
+   "municipality": "Lawrence",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Lee",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-10-01"
+  },
+  {
+   "municipality": "Leicester",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-07-01"
+  },
+  {
+   "municipality": "Lenox",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2025-01-01"
+  },
+  {
+   "municipality": "Leominster",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-10-01"
+  },
+  {
+   "municipality": "Leverett",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2020-01-01"
+  },
+  {
+   "municipality": "Lexington",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Leyden",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Lincoln",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Littleton",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2019-01-01"
+  },
+  {
+   "municipality": "Longmeadow",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Lowell",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-07-01"
+  },
+  {
+   "municipality": "Ludlow",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Lunenburg",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2024-04-01"
+  },
+  {
+   "municipality": "Lynn",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-07-01"
+  },
+  {
+   "municipality": "Lynnfield",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Malden",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-10-01"
+  },
+  {
+   "municipality": "Manchester By The Sea",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Mansfield",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2019-07-01"
+  },
+  {
+   "municipality": "Marblehead",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Marion",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Marlborough",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2019-01-01"
+  },
+  {
+   "municipality": "Marshfield",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-07-01"
+  },
+  {
+   "municipality": "Mashpee",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2019-10-01"
+  },
+  {
+   "municipality": "Mattapoisett",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Maynard",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-07-01"
+  },
+  {
+   "municipality": "Medfield",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Medford",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2024-10-01"
+  },
+  {
+   "municipality": "Medway",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Melrose",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-10-01"
+  },
+  {
+   "municipality": "Mendon",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2019-07-01"
+  },
+  {
+   "municipality": "Merrimac",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2023-01-01"
+  },
+  {
+   "municipality": "Methuen",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Middleborough",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2020-01-01"
+  },
+  {
+   "municipality": "Middlefield",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Middleton",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Milford",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Millbury",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-07-01"
+  },
+  {
+   "municipality": "Millis",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-10-01"
+  },
+  {
+   "municipality": "Millville",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2021-01-01"
+  },
+  {
+   "municipality": "Milton",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Monroe",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Monson",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2022-07-01"
+  },
+  {
+   "municipality": "Montague",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-07-01"
+  },
+  {
+   "municipality": "Monterey",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Montgomery",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Mount Washington",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Nahant",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2022-01-01"
+  },
+  {
+   "municipality": "Nantucket",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-07-01"
+  },
+  {
+   "municipality": "Natick",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2019-01-01"
+  },
+  {
+   "municipality": "Needham",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "New Ashford",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2023-04-01"
+  },
+  {
+   "municipality": "New Bedford",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2024-10-01"
+  },
+  {
+   "municipality": "New Braintree",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "New Marlborough",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "New Salem",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2021-01-01"
+  },
+  {
+   "municipality": "Newbury",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-07-01"
+  },
+  {
+   "municipality": "Newburyport",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2019-01-01"
+  },
+  {
+   "municipality": "Newton",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-07-01"
+  },
+  {
+   "municipality": "Norfolk",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "North Adams",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-07-01"
+  },
+  {
+   "municipality": "North Andover",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "North Attleborough",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2021-01-01"
+  },
+  {
+   "municipality": "North Brookfield",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "North Reading",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Northampton",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-07-01"
+  },
+  {
+   "municipality": "Northborough",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Northbridge",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2024-01-01"
+  },
+  {
+   "municipality": "Northfield",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2021-10-01"
+  },
+  {
+   "municipality": "Norton",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2019-04-01"
+  },
+  {
+   "municipality": "Norwell",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Norwood",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Oak Bluffs",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Oakham",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Orange",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-07-01"
+  },
+  {
+   "municipality": "Orleans",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-07-01"
+  },
+  {
+   "municipality": "Otis",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2020-01-01"
+  },
+  {
+   "municipality": "Oxford",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2020-01-01"
+  },
+  {
+   "municipality": "Palmer",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2024-01-01"
+  },
+  {
+   "municipality": "Paxton",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Peabody",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Pelham",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Pembroke",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2026-10-01"
+  },
+  {
+   "municipality": "Pepperell",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2019-07-01"
+  },
+  {
+   "municipality": "Peru",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Petersham",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Phillipston",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2019-07-01"
+  },
+  {
+   "municipality": "Pittsfield",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-07-01"
+  },
+  {
+   "municipality": "Plainfield",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2021-01-01"
+  },
+  {
+   "municipality": "Plainville",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2020-04-01"
+  },
+  {
+   "municipality": "Plymouth",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-10-01"
+  },
+  {
+   "municipality": "Plympton",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Princeton",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2021-10-01"
+  },
+  {
+   "municipality": "Provincetown",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-07-01"
+  },
+  {
+   "municipality": "Quincy",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2020-04-01"
+  },
+  {
+   "municipality": "Randolph",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Raynham",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Reading",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Rehoboth",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2021-10-01"
+  },
+  {
+   "municipality": "Revere",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Richmond",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Rochester",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Rockland",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-07-01"
+  },
+  {
+   "municipality": "Rockport",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Rowe",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Rowley",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-07-01"
+  },
+  {
+   "municipality": "Royalston",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Russell",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Rutland",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2019-01-01"
+  },
+  {
+   "municipality": "Salem",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-07-01"
+  },
+  {
+   "municipality": "Salisbury",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-10-01"
+  },
+  {
+   "municipality": "Sandisfield",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Sandwich",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2023-01-01"
+  },
+  {
+   "municipality": "Saugus",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Savoy",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Scituate",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Seekonk",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2019-07-01"
+  },
+  {
+   "municipality": "Sharon",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-07-01"
+  },
+  {
+   "municipality": "Sheffield",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2019-07-01"
+  },
+  {
+   "municipality": "Shelburne",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2019-07-01"
+  },
+  {
+   "municipality": "Sherborn",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Shirley",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2024-01-01"
+  },
+  {
+   "municipality": "Shrewsbury",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-07-01"
+  },
+  {
+   "municipality": "Shutesbury",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Somerset",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-07-01"
+  },
+  {
+   "municipality": "Somerville",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-07-01"
+  },
+  {
+   "municipality": "South Hadley",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Southampton",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2021-01-01"
+  },
+  {
+   "municipality": "Southborough",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Southbridge",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2021-04-01"
+  },
+  {
+   "municipality": "Southwick",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2024-04-01"
+  },
+  {
+   "municipality": "Spencer",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Springfield",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-07-01"
+  },
+  {
+   "municipality": "Sterling",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-07-01"
+  },
+  {
+   "municipality": "Stockbridge",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2019-01-01"
+  },
+  {
+   "municipality": "Stoneham",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Stoughton",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Stow",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2019-07-01"
+  },
+  {
+   "municipality": "Sturbridge",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2019-10-01"
+  },
+  {
+   "municipality": "Sudbury",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Sunderland",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2019-04-01"
+  },
+  {
+   "municipality": "Sutton",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2020-01-01"
+  },
+  {
+   "municipality": "Swampscott",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2019-10-01"
+  },
+  {
+   "municipality": "Swansea",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-07-01"
+  },
+  {
+   "municipality": "Taunton",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-10-01"
+  },
+  {
+   "municipality": "Templeton",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-07-01"
+  },
+  {
+   "municipality": "Tewksbury",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2025-07-01"
+  },
+  {
+   "municipality": "Tisbury",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2020-10-01"
+  },
+  {
+   "municipality": "Tolland",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Topsfield",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Townsend",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2022-04-01"
+  },
+  {
+   "municipality": "Truro",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2021-01-01"
+  },
+  {
+   "municipality": "Tyngsborough",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-10-01"
+  },
+  {
+   "municipality": "Tyringham",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Upton",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Uxbridge",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-07-01"
+  },
+  {
+   "municipality": "Wakefield",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Wales",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Walpole",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Waltham",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2025-10-01"
+  },
+  {
+   "municipality": "Ware",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2019-04-01"
+  },
+  {
+   "municipality": "Wareham",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-10-01"
+  },
+  {
+   "municipality": "Warren",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2022-01-01"
+  },
+  {
+   "municipality": "Warwick",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Washington",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2020-01-01"
+  },
+  {
+   "municipality": "Watertown",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2021-01-01"
+  },
+  {
+   "municipality": "Wayland",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Webster",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2020-04-01"
+  },
+  {
+   "municipality": "Wellesley",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Wellfleet",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-07-01"
+  },
+  {
+   "municipality": "Wendell",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Wenham",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "West Boylston",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2019-07-01"
+  },
+  {
+   "municipality": "West Bridgewater",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "West Brookfield",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "West Newbury",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "West Springfield",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2024-07-01"
+  },
+  {
+   "municipality": "West Stockbridge",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "West Tisbury",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2021-01-01"
+  },
+  {
+   "municipality": "Westborough",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Westfield",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2019-01-01"
+  },
+  {
+   "municipality": "Westford",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Westhampton",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Westminster",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2020-01-01"
+  },
+  {
+   "municipality": "Weston",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Westport",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2021-10-01"
+  },
+  {
+   "municipality": "Westwood",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Weymouth",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Whately",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-07-01"
+  },
+  {
+   "municipality": "Whitman",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2022-07-01"
+  },
+  {
+   "municipality": "Wilbraham",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Williamsburg",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-10-01"
+  },
+  {
+   "municipality": "Williamstown",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-07-01"
+  },
+  {
+   "municipality": "Wilmington",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Winchendon",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2019-01-01"
+  },
+  {
+   "municipality": "Winchester",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Windsor",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-07-01"
+  },
+  {
+   "municipality": "Winthrop",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Woburn",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2023-01-01"
+  },
+  {
+   "municipality": "Worcester",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2018-07-01"
+  },
+  {
+   "municipality": "Worthington",
+   "marijuanaTaxRate": 0.03,
+   "effectiveDate": "2023-01-01"
+  },
+  {
+   "municipality": "Wrentham",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Yarmouth",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  },
+  {
+   "municipality": "Devens",
+   "marijuanaTaxRate": null,
+   "effectiveDate": null
+  }
+ ]
+}

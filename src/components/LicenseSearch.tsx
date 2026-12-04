@@ -222,8 +222,9 @@ export default function LicenseSearch() {
                     </span>
                   </td>
                   <td class="mono small-text">
-                    {row.DBE !== 'Not a DBE' ? 'DBE' : ''} 
-                    {row.PRIORITY_REVIEW_TYPE ? ` | ${row.PRIORITY_REVIEW_TYPE}` : ''}
+                    {[row.DBE && row.DBE !== 'Not a DBE' ? 'DBE' : '', row.PRIORITY_REVIEW_TYPE]
+                      .filter(Boolean)
+                      .join(' | ')}
                   </td>
                   <td class="mono">{row.COMMENCE_OPS === 'Yes' ? '✓' : '—'}</td>
                 </tr>
