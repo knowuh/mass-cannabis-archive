@@ -2,13 +2,15 @@
 import Layout from '../../components/Layout.astro';
 import StatsDashboard from '../../components/StatsDashboard';
 import { getEnrichedLicenses } from '../../utils/data';
+import { licensesStartedByMonth } from '../../lib/licenses';
+import { cumulativeSales, segmentSplit, sumSales } from '../../lib/sales';
+import { estimateTaxes } from '../../lib/tax';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
 // --- Data Paths ---
 const salesAdultPath = path.join(process.cwd(), 'data/ccc/current/sales-adult-use.json');
 const salesMedPath = path.join(process.cwd(), 'data/ccc/current/sales-medical.json');
-const salesDelPath = path.join(process.cwd(), 'data/ccc/current/sales-delivery.json');
 const pricesPath = path.join(process.cwd(), 'data/ccc/current/prices.json');
 const racePath = path.join(process.cwd(), 'data/ccc/current/agents-race.json');
 const genderPath = path.join(process.cwd(), 'data/ccc/current/agents-gender.json');
@@ -28,21 +30,12 @@ async function loadJSON(p) {
 const rawLicenses = await getEnrichedLicenses();
 const rawSalesAdult = await loadJSON(salesAdultPath);
 const rawSalesMed = await loadJSON(salesMedPath);
-const rawSalesDel = await loadJSON(salesDelPath);
 const rawPrices = await loadJSON(pricesPath);
 const rawRace = await loadJSON(racePath);
 const rawGender = await loadJSON(genderPath);
 
 // --- Aggregation: Licenses ---
-const licenseVelocity = Object.entries(
-  rawLicenses
-    .filter(d => d.COMMENCE_OPERATIONS_DATE)
-    .reduce((acc, d) => {
-      const month = d.COMMENCE_OPERATIONS_DATE.substring(0, 7); // YYYY-MM
-      acc[month] = (acc[month] || 0) + 1;
-      return acc;
-    }, {})
-).map(([date, count]) => ({ date, count })).sort((a, b) => a.date.localeCompare(b.date));
+const licenseVelocity = licensesStartedByMonth(rawLicenses);
 
 const marketComposition = Object.entries(
   rawLicenses.reduce((acc, d) => {
@@ -65,40 +58,7 @@ const parentConcentration = Object.entries(
   .slice(0, 10);
 
 // --- Aggregation: Sales (Trends & Segment Split) ---
-const aggregateSales = (data, segment) => {
-  return data.reduce((acc, d) => {
-    const month = d.SaleDate.substring(0, 7);
-    const total = parseFloat(d["TOTAL_$"]) || 0;
-    const key = `${month}|${segment}`;
-    acc[key] = (acc[key] || 0) + total;
-    return acc;
-  }, {});
-};
-
-const salesByMonthSegment = {
-  ...aggregateSales(rawSalesAdult, "Adult-Use"),
-  ...aggregateSales(rawSalesMed, "Medical"),
-  ...aggregateSales(rawSalesDel, "Delivery")
-};
-
-const segmentSplit = Object.entries(salesByMonthSegment).map(([key, total]) => {
-  const [date, segment] = key.split('|');
-  return { date, segment, total };
-}).sort((a, b) => a.date.localeCompare(b.date));
-
-// --- Aggregation: Cumulative Sales ---
-const monthlyTotal = segmentSplit.reduce((acc, d) => {
-  acc[d.date] = (acc[d.date] || 0) + d.total;
-  return acc;
-}, {});
-
-let runningTotal = 0;
-const cumulativeSales = Object.entries(monthlyTotal)
-  .sort((a, b) => a[0].localeCompare(b[0]))
-  .map(([date, total]) => {
-    runningTotal += total;
-    return { date, total: runningTotal };
-  });
+const split = segmentSplit(rawSalesAdult, rawSalesMed);
 
 const salesByCategory = rawSalesAdult.reduce((acc, d) => {
   const month = d.SaleDate.substring(0, 7);
@@ -123,15 +83,8 @@ const categoryMix = Object.entries(
   .map(([category, total]) => ({ category, total }))
   .sort((a, b) => b.total - a.total);
 
-// --- Aggregation: Tax Estimates ---
-// These estimates are derived from total all-time revenue across the market.
-// Rates: State Excise (10.75%), State Sales (6.25%), Local Option (up to 3%).
-const totalRevenue = cumulativeSales[cumulativeSales.length - 1]?.total || 0;
-const taxEstimates = [
-  { label: 'State Excise (10.75%)', value: totalRevenue * 0.1075, color: '#5a9f7a' },
-  { label: 'State Sales (6.25%)', value: totalRevenue * 0.0625, color: '#437a5b' },
-  { label: 'Local Option (3.00%)', value: totalRevenue * 0.03, color: '#2d3135' }
-];
+// --- Aggregation: Tax Estimates (adult-use only; medical is exempt) ---
+const taxEstimates = estimateTaxes(sumSales(rawSalesAdult));
 
 // --- Aggregation: Prices ---
 const priceTrends = rawPrices.map(d => ({
@@ -170,9 +123,9 @@ const aggregatedData = {
   licenseVelocity,
   marketComposition,
   parentConcentration,
-  segmentSplit,
+  segmentSplit: split,
   salesTrends,
-  cumulativeSales,
+  cumulativeSales: cumulativeSales(split),
   categoryMix,
   taxEstimates,
   priceTrends,

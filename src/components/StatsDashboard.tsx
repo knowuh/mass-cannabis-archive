@@ -9,7 +9,7 @@ interface AggregatedData {
   salesTrends: { date: string; category: string; total: number }[];
   cumulativeSales: { date: string; total: number }[];
   categoryMix: { category: string; total: number }[];
-  taxEstimates: { label: string; value: number; color: string }[];
+  taxEstimates: { label: string; value: number }[];
   priceTrends: { date: string; price: number }[];
   raceData: { race: string; total: number }[];
   genderData: { gender: string; total: number }[];
@@ -17,6 +17,21 @@ interface AggregatedData {
 
 interface StatsDashboardProps {
   data: AggregatedData;
+}
+
+function TaxFootnote() {
+  return (
+    <p class="footnote">
+      Rough estimate, not reported collections: all adult-use gross sales since 2018 (delivery
+      included) multiplied by each rate. Medical sales are exempt and excluded. The local tax is
+      optional and adoption dates vary by town, so that bar is an upper bound. Sources:{' '}
+      <a href="https://masscannabiscontrol.com/taxes-and-fees">CCC taxes and fees</a>,{' '}
+      <a href="https://masscannabiscontrol.com/state-local-government/cannabis-revenue/">
+        CCC cannabis revenue
+      </a>
+      ; sales from the CCC open data datasets in this archive.
+    </p>
+  );
 }
 
 export default function StatsDashboard({ data }: StatsDashboardProps) {
@@ -214,7 +229,7 @@ export default function StatsDashboard({ data }: StatsDashboardProps) {
         Plot.barY(data.taxEstimates, {
           x: "label",
           y: "value",
-          fill: "color",
+          fill: "var(--accent-color)",
           tip: true
         }),
         Plot.ruleY([0])
@@ -329,8 +344,9 @@ export default function StatsDashboard({ data }: StatsDashboardProps) {
       </div>
 
       <section class="stat-card">
-        <h3>Estimated Tax Revenue <span class="mono">(Statewide Total)</span></h3>
+        <h3>Estimated Tax Revenue <span class="mono">(Rough Estimate, All-Time)</span></h3>
         <div ref={taxRef} class="plot-container"></div>
+        <TaxFootnote />
       </section>
 
       <section class="stat-card">
@@ -390,6 +406,11 @@ export default function StatsDashboard({ data }: StatsDashboardProps) {
           margin-bottom: var(--space-6);
           border-bottom: var(--border-width) solid var(--border-color);
           padding-bottom: var(--space-2);
+        }
+        .footnote {
+          font-size: var(--font-size-sm);
+          color: var(--text-muted);
+          margin: var(--space-4) 0 0;
         }
         .plot-container {
           width: 100%;

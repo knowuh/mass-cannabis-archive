@@ -2,6 +2,14 @@
 import Layout from '../components/Layout.astro';
 import LicenseSearch from '../components/LicenseSearch';
 import Manifesto from '../components/Manifesto.astro';
+import { dataFreshness } from '../lib/freshness';
+import fs from 'node:fs/promises';
+
+const readData = (file: string) => fs.readFile(`data/${file}`, 'utf-8');
+const { salesThrough, lastLicenseChange } = dataFreshness(
+	JSON.parse(await readData('ccc/current/sales-adult-use.json')),
+	await readData('changelog/changes.jsonl'),
+);
 ---
 
 <Layout title="Data Browser">
@@ -14,7 +22,8 @@ import Manifesto from '../components/Manifesto.astro';
 			</nav>
 			<h1>Mass Cannabis Archive <span class="browser-label">Data Browser</span></h1>
 			<div class="meta-info">
-				Scraped: <span class="mono">2026-05-02 15:50 UTC</span> • 
+				Sales through <span class="mono">{salesThrough}</span> • 
+				Last license change <span class="mono">{lastLicenseChange}</span> • 
 				Built: <span class="mono">{new Date().toISOString().replace('T', ' ').slice(0, 16)} UTC</span>
 			</div>
 		</div>
