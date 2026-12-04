@@ -5,16 +5,16 @@ import { getEnrichedLicenses } from '../../utils/data';
 export async function getStaticPaths() {
   const licenses = await getEnrichedLicenses();
 
-  const counties = [...new Set(licenses.map(l => l.ESTABLISHMENT_COUNTY).filter(Boolean))];
-  
-  return counties.map(county => {
-    const countyLicenses = licenses.filter(l => l.ESTABLISHMENT_COUNTY === county);
+  const counties = [...new Set(licenses.map((l) => l.ESTABLISHMENT_COUNTY).filter(Boolean))];
+
+  return counties.map((county) => {
+    const countyLicenses = licenses.filter((l) => l.ESTABLISHMENT_COUNTY === county);
     return {
       params: { county: county.toLowerCase().replace(/ /g, '-') },
-      props: { 
+      props: {
         countyName: county,
-        licenses: countyLicenses
-      }
+        licenses: countyLicenses,
+      },
     };
   });
 }
@@ -25,11 +25,11 @@ const typeBreakdown = Object.entries(
   licenses.reduce((acc, l) => {
     acc[l.LICENSE_TYPE] = (acc[l.LICENSE_TYPE] || 0) + 1;
     return acc;
-  }, {})
+  }, {}),
 ).sort((a, b) => b[1] - a[1]);
 
-const activeCount = licenses.filter(l => l.LICENSE_STATUS === 'Active').length;
-const commenceCount = licenses.filter(l => l.COMMENCE_OPS === 'Yes').length;
+const activeCount = licenses.filter((l) => l.LICENSE_STATUS === 'Active').length;
+const commenceCount = licenses.filter((l) => l.COMMENCE_OPS === 'Yes').length;
 ---
 
 <Layout title={`${countyName} Market Profile`}>
@@ -38,7 +38,12 @@ const commenceCount = licenses.filter(l => l.COMMENCE_OPS === 'Yes').length;
       <nav class="sub-nav">
         <a href="/mass-cannabis-archive/" class="nav-link">Data Browser</a>
         <a href="/mass-cannabis-archive/stats/" class="nav-link">Market Statistics</a>
-        <a href="https://weed-hunter.com/" target="_blank" rel="noopener noreferrer" class="nav-link">Live Prices ↗</a>
+        <a
+          href="https://weed-hunter.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="nav-link">Live Prices ↗</a
+        >
         <span class="nav-link active">{countyName}</span>
       </nav>
       <h1>{countyName} <span class="muted">Market Profile</span></h1>
@@ -64,23 +69,32 @@ const commenceCount = licenses.filter(l => l.COMMENCE_OPS === 'Yes').length;
         <section class="type-section">
           <h2>License Composition</h2>
           <div class="type-list">
-            {typeBreakdown.map(([type, count]) => (
-              <div class="type-row">
-                <span class="type-name">{type}</span>
-                <span class="type-count mono">{count}</span>
-              </div>
-            ))}
+            {
+              typeBreakdown.map(([type, count]) => (
+                <div class="type-row">
+                  <span class="type-name">{type}</span>
+                  <span class="type-count mono">{count}</span>
+                </div>
+              ))
+            }
           </div>
         </section>
 
         <section class="city-section">
           <h2>Municipalities</h2>
           <div class="city-list">
-            {[...new Set(licenses.map(l => l.ESTABLISHMENT_CITY).filter(Boolean))].sort().map(city => (
-              <a href={`/mass-cannabis-archive/city/${city.toLowerCase().replace(/ /g, '-')}`} class="city-link">
-                {city}
-              </a>
-            ))}
+            {
+              [...new Set(licenses.map((l) => l.ESTABLISHMENT_CITY).filter(Boolean))]
+                .sort()
+                .map((city) => (
+                  <a
+                    href={`/mass-cannabis-archive/city/${city.toLowerCase().replace(/ /g, '-')}`}
+                    class="city-link"
+                  >
+                    {city}
+                  </a>
+                ))
+            }
           </div>
         </section>
       </div>
@@ -98,26 +112,34 @@ const commenceCount = licenses.filter(l => l.COMMENCE_OPS === 'Yes').length;
               </tr>
             </thead>
             <tbody>
-              {licenses.map(l => (
-                <tr>
-                  <td>
-                    <a href={`/mass-cannabis-archive/license/${l.LICENSE_NUMBER}`} class="business-link">
-                      {l.BUSINESS_NAME}
-                    </a>
-                  </td>
-                  <td class="small-text">{l.LICENSE_TYPE}</td>
-                  <td>
-                    <span class="status-tag" data-status={l.LICENSE_STATUS?.toLowerCase()}>
-                      {l.LICENSE_STATUS}
-                    </span>
-                  </td>
-                  <td>
-                    <a href={`/mass-cannabis-archive/city/${l.ESTABLISHMENT_CITY?.toLowerCase().replace(/ /g, '-')}`} class="geo-link">
-                      {l.ESTABLISHMENT_CITY}
-                    </a>
-                  </td>
-                </tr>
-              ))}
+              {
+                licenses.map((l) => (
+                  <tr>
+                    <td>
+                      <a
+                        href={`/mass-cannabis-archive/license/${l.LICENSE_NUMBER}`}
+                        class="business-link"
+                      >
+                        {l.BUSINESS_NAME}
+                      </a>
+                    </td>
+                    <td class="small-text">{l.LICENSE_TYPE}</td>
+                    <td>
+                      <span class="status-tag" data-status={l.LICENSE_STATUS?.toLowerCase()}>
+                        {l.LICENSE_STATUS}
+                      </span>
+                    </td>
+                    <td>
+                      <a
+                        href={`/mass-cannabis-archive/city/${l.ESTABLISHMENT_CITY?.toLowerCase().replace(/ /g, '-')}`}
+                        class="geo-link"
+                      >
+                        {l.ESTABLISHMENT_CITY}
+                      </a>
+                    </td>
+                  </tr>
+                ))
+              }
             </tbody>
           </table>
         </div>
@@ -154,8 +176,14 @@ const commenceCount = licenses.filter(l => l.COMMENCE_OPS === 'Yes').length;
     font-weight: 700;
     border-bottom: 2px solid var(--accent-color);
   }
-  h1 { font-size: var(--font-size-xl); margin: 0; }
-  .muted { color: var(--text-muted); font-weight: 400; }
+  h1 {
+    font-size: var(--font-size-xl);
+    margin: 0;
+  }
+  .muted {
+    color: var(--text-muted);
+    font-weight: 400;
+  }
 
   .stats-grid {
     display: grid;
@@ -230,16 +258,24 @@ const commenceCount = licenses.filter(l => l.COMMENCE_OPS === 'Yes').length;
     padding: var(--space-1) 0;
     border-bottom: 1px dotted var(--border-color);
   }
-  .city-link:hover { color: var(--accent-color); border-bottom-style: solid; }
+  .city-link:hover {
+    color: var(--accent-color);
+    border-bottom-style: solid;
+  }
 
-  .mono { font-family: var(--font-mono); }
+  .mono {
+    font-family: var(--font-mono);
+  }
 
   .table-container {
     background: var(--surface-color);
     border: var(--border-width) solid var(--border-color);
     overflow-x: auto;
   }
-  table { width: 100%; border-collapse: collapse; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
   th {
     text-align: left;
     padding: var(--space-3) var(--space-4);
@@ -260,15 +296,23 @@ const commenceCount = licenses.filter(l => l.COMMENCE_OPS === 'Yes').length;
     text-decoration: none;
     font-weight: 700;
   }
-  .business-link:hover { color: var(--accent-color); }
-  .small-text { font-size: var(--font-size-xs); color: var(--text-muted); }
+  .business-link:hover {
+    color: var(--accent-color);
+  }
+  .small-text {
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+  }
 
   .geo-link {
     color: var(--text-muted);
     text-decoration: none;
     border-bottom: 1px dotted var(--border-color);
   }
-  .geo-link:hover { color: var(--accent-color); border-bottom-style: solid; }
+  .geo-link:hover {
+    color: var(--accent-color);
+    border-bottom-style: solid;
+  }
 
   .status-tag {
     font-family: var(--font-mono);
@@ -277,9 +321,14 @@ const commenceCount = licenses.filter(l => l.COMMENCE_OPS === 'Yes').length;
     border: 1px solid var(--border-color);
     text-transform: uppercase;
   }
-  .status-tag[data-status="active"] { border-color: #437a5b; color: #437a5b; }
+  .status-tag[data-status='active'] {
+    border-color: #437a5b;
+    color: #437a5b;
+  }
 
   @media (max-width: 900px) {
-    .content-grid { grid-template-columns: 1fr; }
+    .content-grid {
+      grid-template-columns: 1fr;
+    }
   }
 </style>

@@ -18,16 +18,16 @@ export default function LicenseSearch() {
   const [allData, setAllData] = useState<LicenseRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  
+
   const [searchTerm, setSearchTerm] = useState('');
   const [filters, setFilters] = useState({
     type: '',
     county: '',
     city: '',
     dbe: '',
-    priority: ''
+    priority: '',
   });
-  
+
   const [currentPage, setCurrentPage] = useState(1);
   const [selectedLicense, setSelectedLicense] = useState<LicenseRecord | null>(null);
   const itemsPerPage = 50;
@@ -49,42 +49,60 @@ export default function LicenseSearch() {
   }, []);
 
   const filteredData = useMemo(() => {
-    return allData.filter(row => {
-      const matchesSearch = !searchTerm || 
+    return allData.filter((row) => {
+      const matchesSearch =
+        !searchTerm ||
         row.BUSINESS_NAME?.toLowerCase().includes(searchTerm.toLowerCase()) ||
         row.BUSINESS_EMAIL?.toLowerCase().includes(searchTerm.toLowerCase()) ||
         row.ESTABLISHMENT_CITY?.toLowerCase().includes(searchTerm.toLowerCase());
-      
+
       const matchesType = !filters.type || row.LICENSE_TYPE === filters.type;
       const matchesCounty = !filters.county || row.ESTABLISHMENT_COUNTY === filters.county;
       const matchesCity = !filters.city || row.ESTABLISHMENT_CITY === filters.city;
       const matchesDbe = !filters.dbe || row.DBE === filters.dbe;
       const matchesPriority = !filters.priority || row.PRIORITY_REVIEW_TYPE === filters.priority;
 
-      return matchesSearch && matchesType && matchesCounty && matchesCity && matchesDbe && matchesPriority;
+      return (
+        matchesSearch &&
+        matchesType &&
+        matchesCounty &&
+        matchesCity &&
+        matchesDbe &&
+        matchesPriority
+      );
     });
   }, [allData, searchTerm, filters]);
 
   // Derived options for filters based on CURRENT filtered data (AND-oriented)
   const dropdownOptions = useMemo(() => {
     const getOptions = (key: keyof LicenseRecord, otherFilters: any) => {
-      const possibleData = allData.filter(row => {
-        const matchesSearch = !searchTerm || 
+      const possibleData = allData.filter((row) => {
+        const matchesSearch =
+          !searchTerm ||
           row.BUSINESS_NAME?.toLowerCase().includes(searchTerm.toLowerCase()) ||
           row.BUSINESS_EMAIL?.toLowerCase().includes(searchTerm.toLowerCase()) ||
           row.ESTABLISHMENT_CITY?.toLowerCase().includes(searchTerm.toLowerCase());
-        
+
         const matchesType = !otherFilters.type || row.LICENSE_TYPE === otherFilters.type;
-        const matchesCounty = !otherFilters.county || row.ESTABLISHMENT_COUNTY === otherFilters.county;
+        const matchesCounty =
+          !otherFilters.county || row.ESTABLISHMENT_COUNTY === otherFilters.county;
         const matchesCity = !otherFilters.city || row.ESTABLISHMENT_CITY === otherFilters.city;
         const matchesDbe = !otherFilters.dbe || row.DBE === otherFilters.dbe;
-        const matchesPriority = !otherFilters.priority || row.PRIORITY_REVIEW_TYPE === otherFilters.priority;
+        const matchesPriority =
+          !otherFilters.priority || row.PRIORITY_REVIEW_TYPE === otherFilters.priority;
 
-        return matchesSearch && matchesType && matchesCounty && matchesCity && matchesDbe && matchesPriority;
+        return (
+          matchesSearch &&
+          matchesType &&
+          matchesCounty &&
+          matchesCity &&
+          matchesDbe &&
+          matchesPriority
+        );
       });
 
-      return [...new Set(possibleData.map(item => item[key]))]
-        .filter(v => v && v !== "")
+      return [...new Set(possibleData.map((item) => item[key]))]
+        .filter((v) => v && v !== '')
         .sort();
     };
 
@@ -93,7 +111,7 @@ export default function LicenseSearch() {
       counties: getOptions('ESTABLISHMENT_COUNTY', { ...filters, county: '' }),
       cities: getOptions('ESTABLISHMENT_CITY', { ...filters, city: '' }),
       dbes: getOptions('DBE', { ...filters, dbe: '' }),
-      priorities: getOptions('PRIORITY_REVIEW_TYPE', { ...filters, priority: '' })
+      priorities: getOptions('PRIORITY_REVIEW_TYPE', { ...filters, priority: '' }),
     };
   }, [allData, searchTerm, filters]);
 
@@ -104,7 +122,7 @@ export default function LicenseSearch() {
   }, [filteredData, currentPage]);
 
   const handleFilterChange = (key: keyof typeof filters, value: string) => {
-    setFilters(f => {
+    setFilters((f) => {
       const newFilters = { ...f, [key]: value };
       if (key === 'county') newFilters.city = ''; // Reset city when county changes
       return newFilters;
@@ -127,48 +145,50 @@ export default function LicenseSearch() {
       <div class="data-browser">
         <div class="controls">
           <div class="search-box">
-            <input 
-              type="text" 
-              placeholder="Search Business Name, Email, or City..." 
+            <input
+              type="text"
+              placeholder="Search Business Name, Email, or City..."
               value={searchTerm}
               onInput={(e) => setSearchTerm((e.target as HTMLInputElement).value)}
             />
-            <button onClick={clearFilters} class="clear-btn">Clear Filters</button>
+            <button onClick={clearFilters} class="clear-btn">
+              Clear Filters
+            </button>
           </div>
           <div class="filters">
-            <FilterSelect 
-              label="Type" 
-              value={filters.type} 
-              options={dropdownOptions.types} 
-              onChange={(v) => handleFilterChange('type', v)} 
+            <FilterSelect
+              label="Type"
+              value={filters.type}
+              options={dropdownOptions.types}
+              onChange={(v) => handleFilterChange('type', v)}
               placeholder="All Types"
             />
-            <FilterSelect 
-              label="County" 
-              value={filters.county} 
-              options={dropdownOptions.counties} 
-              onChange={(v) => handleFilterChange('county', v)} 
+            <FilterSelect
+              label="County"
+              value={filters.county}
+              options={dropdownOptions.counties}
+              onChange={(v) => handleFilterChange('county', v)}
               placeholder="All Counties"
             />
-            <FilterSelect 
-              label="City" 
-              value={filters.city} 
-              options={dropdownOptions.cities} 
-              onChange={(v) => handleFilterChange('city', v)} 
+            <FilterSelect
+              label="City"
+              value={filters.city}
+              options={dropdownOptions.cities}
+              onChange={(v) => handleFilterChange('city', v)}
               placeholder="All Cities"
             />
-            <FilterSelect 
-              label="DBE Status" 
-              value={filters.dbe} 
-              options={dropdownOptions.dbes} 
-              onChange={(v) => handleFilterChange('dbe', v)} 
+            <FilterSelect
+              label="DBE Status"
+              value={filters.dbe}
+              options={dropdownOptions.dbes}
+              onChange={(v) => handleFilterChange('dbe', v)}
               placeholder="All Statuses"
             />
-            <FilterSelect 
-              label="Priority" 
-              value={filters.priority} 
-              options={dropdownOptions.priorities} 
-              onChange={(v) => handleFilterChange('priority', v)} 
+            <FilterSelect
+              label="Priority"
+              value={filters.priority}
+              options={dropdownOptions.priorities}
+              onChange={(v) => handleFilterChange('priority', v)}
               placeholder="All Priorities"
             />
           </div>
@@ -177,12 +197,22 @@ export default function LicenseSearch() {
         <div class="stats-bar">
           <div class="count-info">
             Showing {filteredData.length === 0 ? 0 : (currentPage - 1) * itemsPerPage + 1}-
-            {Math.min(currentPage * itemsPerPage, filteredData.length)} of {filteredData.length} records
+            {Math.min(currentPage * itemsPerPage, filteredData.length)} of {filteredData.length}{' '}
+            records
           </div>
           <div class="pagination">
-            <button disabled={currentPage === 1} onClick={() => setCurrentPage(p => p - 1)}>Prev</button>
-            <span>{currentPage} / {totalPages}</span>
-            <button disabled={currentPage === totalPages} onClick={() => setCurrentPage(p => p + 1)}>Next</button>
+            <button disabled={currentPage === 1} onClick={() => setCurrentPage((p) => p - 1)}>
+              Prev
+            </button>
+            <span>
+              {currentPage} / {totalPages}
+            </span>
+            <button
+              disabled={currentPage === totalPages}
+              onClick={() => setCurrentPage((p) => p + 1)}
+            >
+              Next
+            </button>
           </div>
         </div>
 
@@ -199,16 +229,16 @@ export default function LicenseSearch() {
               </tr>
             </thead>
             <tbody>
-              {pageData.map(row => (
-                <tr 
-                  key={row.LICENSE_NUMBER} 
+              {pageData.map((row) => (
+                <tr
+                  key={row.LICENSE_NUMBER}
                   class={`clickable-row ${selectedLicense?.LICENSE_NUMBER === row.LICENSE_NUMBER ? 'selected' : ''}`}
                   onClick={() => setSelectedLicense(row)}
                 >
                   <td class="business-name">{row.BUSINESS_NAME}</td>
                   <td class="mono">
-                    <a 
-                      href={`/mass-cannabis-archive/county/${row.ESTABLISHMENT_COUNTY?.toLowerCase().replace(/ /g, '-')}`} 
+                    <a
+                      href={`/mass-cannabis-archive/county/${row.ESTABLISHMENT_COUNTY?.toLowerCase().replace(/ /g, '-')}`}
                       class="geo-link"
                       onClick={(e) => e.stopPropagation()}
                     >
@@ -230,7 +260,11 @@ export default function LicenseSearch() {
                 </tr>
               ))}
               {pageData.length === 0 && (
-                <tr><td colspan={6} class="empty">No matching records found.</td></tr>
+                <tr>
+                  <td colspan={6} class="empty">
+                    No matching records found.
+                  </td>
+                </tr>
               )}
             </tbody>
           </table>
@@ -242,11 +276,23 @@ export default function LicenseSearch() {
           <div class="pane-title-group">
             <h2>Record Details</h2>
             {selectedLicense && (
-               <a href="https://weed-hunter.com/" target="_blank" rel="noopener noreferrer" class="external-utility">Live Prices ↗</a>
+              <a
+                href="https://weed-hunter.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="external-utility"
+              >
+                Live Prices ↗
+              </a>
             )}
           </div>
           {selectedLicense && (
-             <a href={`/mass-cannabis-archive/license/${selectedLicense.LICENSE_NUMBER}`} class="history-link">View Full History →</a>
+            <a
+              href={`/mass-cannabis-archive/license/${selectedLicense.LICENSE_NUMBER}`}
+              class="history-link"
+            >
+              View Full History →
+            </a>
           )}
         </div>
         <div class="details-content">
@@ -268,7 +314,9 @@ function FilterSelect({ label, value, options, onChange, placeholder }: any) {
       <select value={value} onChange={(e) => onChange((e.target as HTMLSelectElement).value)}>
         <option value="">{placeholder}</option>
         {options.map((opt: string) => (
-          <option key={opt} value={opt}>{opt}</option>
+          <option key={opt} value={opt}>
+            {opt}
+          </option>
         ))}
       </select>
     </div>
@@ -279,33 +327,58 @@ function LicenseDetails({ record }: { record: LicenseRecord }) {
   const groups = [
     {
       title: 'License Lifecycle',
-      keys: ['LICENSE_STATUS', 'APPROVED_LICENSE_STAGE', 'COMMENCE_OPERATIONS_DATE', 'LIC_EXPIRATION_DATE', 'LIC_ORIGINAL_START_DATE']
+      keys: [
+        'LICENSE_STATUS',
+        'APPROVED_LICENSE_STAGE',
+        'COMMENCE_OPERATIONS_DATE',
+        'LIC_EXPIRATION_DATE',
+        'LIC_ORIGINAL_START_DATE',
+      ],
     },
     {
       title: 'Equity & Priority',
-      keys: ['REVIEW_PRIORITY', 'DBE', 'APPROVED_SOCIAL_EQUITY', 'EE_PRIORITY_STATUS', 'RMD_PRIORITY_STATUS']
+      keys: [
+        'REVIEW_PRIORITY',
+        'DBE',
+        'APPROVED_SOCIAL_EQUITY',
+        'EE_PRIORITY_STATUS',
+        'RMD_PRIORITY_STATUS',
+      ],
     },
     {
       title: 'Location & Contact',
-      keys: ['ESTABLISHMENT_ADDRESS_1', 'ESTABLISHMENT_CITY', 'ESTABLISHMENT_ZIP', 'ESTABLISHMENT_COUNTY', 'BUSINESS_EMAIL', 'BUSINESS_PHONE']
+      keys: [
+        'ESTABLISHMENT_ADDRESS_1',
+        'ESTABLISHMENT_CITY',
+        'ESTABLISHMENT_ZIP',
+        'ESTABLISHMENT_COUNTY',
+        'BUSINESS_EMAIL',
+        'BUSINESS_PHONE',
+      ],
     },
     {
       title: 'Operational Details',
-      keys: ['INDUSTRY', 'CULTIVATION_TIER', 'CULTIVATION_ENVIRONMENT', 'COMMENCE_OPS']
-    }
+      keys: ['INDUSTRY', 'CULTIVATION_TIER', 'CULTIVATION_ENVIRONMENT', 'COMMENCE_OPS'],
+    },
   ];
 
   const formatValue = (key: string, value: any) => {
     if (key === 'ESTABLISHMENT_CITY') {
       return (
-        <a href={`/mass-cannabis-archive/city/${value.toLowerCase().replace(/ /g, '-')}`} class="geo-link">
+        <a
+          href={`/mass-cannabis-archive/city/${value.toLowerCase().replace(/ /g, '-')}`}
+          class="geo-link"
+        >
           {value}
         </a>
       );
     }
     if (key === 'ESTABLISHMENT_COUNTY') {
       return (
-        <a href={`/mass-cannabis-archive/county/${value.toLowerCase().replace(/ /g, '-')}`} class="geo-link">
+        <a
+          href={`/mass-cannabis-archive/county/${value.toLowerCase().replace(/ /g, '-')}`}
+          class="geo-link"
+        >
           {value}
         </a>
       );
@@ -315,9 +388,9 @@ function LicenseDetails({ record }: { record: LicenseRecord }) {
 
   return (
     <>
-      {groups.map(group => {
+      {groups.map((group) => {
         const items = Object.entries(record)
-          .filter(([key, val]) => group.keys.includes(key) && val && val !== "N/A" && val !== "")
+          .filter(([key, val]) => group.keys.includes(key) && val && val !== 'N/A' && val !== '')
           .sort((a, b) => group.keys.indexOf(a[0]) - group.keys.indexOf(b[0]));
 
         if (items.length === 0) return null;

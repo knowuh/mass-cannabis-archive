@@ -1,0 +1,8 @@
+dist/
+.astro/
+coverage/
+data/
+public/
+package-lock.json
+*.md
+*.xlsx

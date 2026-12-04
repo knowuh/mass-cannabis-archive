@@ -5,16 +5,18 @@ import { getEnrichedLicenses, getLocalTaxRate } from '../../utils/data';
 export async function getStaticPaths() {
   const licenses = await getEnrichedLicenses();
 
-  const cities = [...new Set(licenses.map(l => l.ESTABLISHMENT_CITY).filter(c => c && c !== 'Unknown'))];
-  
-  return cities.map(city => {
-    const cityLicenses = licenses.filter(l => l.ESTABLISHMENT_CITY === city);
+  const cities = [
+    ...new Set(licenses.map((l) => l.ESTABLISHMENT_CITY).filter((c) => c && c !== 'Unknown')),
+  ];
+
+  return cities.map((city) => {
+    const cityLicenses = licenses.filter((l) => l.ESTABLISHMENT_CITY === city);
     return {
       params: { city: city.toLowerCase().replace(/ /g, '-') },
-      props: { 
+      props: {
         cityName: city,
-        licenses: cityLicenses
-      }
+        licenses: cityLicenses,
+      },
     };
   });
 }
@@ -25,16 +27,17 @@ const typeBreakdown = Object.entries(
   licenses.reduce((acc, l) => {
     acc[l.LICENSE_TYPE] = (acc[l.LICENSE_TYPE] || 0) + 1;
     return acc;
-  }, {})
+  }, {}),
 ).sort((a, b) => b[1] - a[1]);
 
-const activeCount = licenses.filter(l => l.LICENSE_STATUS === 'Active').length;
-const commenceCount = licenses.filter(l => l.COMMENCE_OPS === 'Yes').length;
+const activeCount = licenses.filter((l) => l.LICENSE_STATUS === 'Active').length;
+const commenceCount = licenses.filter((l) => l.COMMENCE_OPS === 'Yes').length;
 const county = licenses[0]?.ESTABLISHMENT_COUNTY;
 
 const { town, sourceUrl, downloaded } = await getLocalTaxRate(cityName);
 let taxRate = 'Not listed';
-if (town) taxRate = town.marijuanaTaxRate ? `${+(town.marijuanaTaxRate * 100).toFixed(2)}%` : 'None';
+if (town)
+  taxRate = town.marijuanaTaxRate ? `${+(town.marijuanaTaxRate * 100).toFixed(2)}%` : 'None';
 ---
 
 <Layout title={`${cityName} Market Profile`}>
@@ -42,12 +45,22 @@ if (town) taxRate = town.marijuanaTaxRate ? `${+(town.marijuanaTaxRate * 100).to
     <header class="city-header">
       <nav class="sub-nav">
         <a href="/mass-cannabis-archive/" class="nav-link">Data Browser</a>
-        {county && (
-          <a href={`/mass-cannabis-archive/county/${county.toLowerCase().replace(/ /g, '-')}`} class="nav-link">
-            {county.replace(' County', '')}
-          </a>
-        )}
-        <a href="https://weed-hunter.com/" target="_blank" rel="noopener noreferrer" class="nav-link">Live Prices ↗</a>
+        {
+          county && (
+            <a
+              href={`/mass-cannabis-archive/county/${county.toLowerCase().replace(/ /g, '-')}`}
+              class="nav-link"
+            >
+              {county.replace(' County', '')}
+            </a>
+          )
+        }
+        <a
+          href="https://weed-hunter.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="nav-link">Live Prices ↗</a
+        >
         <span class="nav-link active">{cityName}</span>
       </nav>
       <h1>{cityName} <span class="muted">Market Profile</span></h1>
@@ -71,7 +84,9 @@ if (town) taxRate = town.marijuanaTaxRate ? `${+(town.marijuanaTaxRate * 100).to
         <div class="stat-label">Local Cannabis Tax Rate</div>
         {town?.effectiveDate && <div class="stat-caveat">Effective {town.effectiveDate}</div>}
         <div class="stat-caveat">
-          <a href={sourceUrl} target="_blank" rel="noopener noreferrer">MA DOR</a>, retrieved {downloaded}
+          <a href={sourceUrl} target="_blank" rel="noopener noreferrer">MA DOR</a>, retrieved {
+            downloaded
+          }
         </div>
       </div>
     </div>
@@ -80,12 +95,14 @@ if (town) taxRate = town.marijuanaTaxRate ? `${+(town.marijuanaTaxRate * 100).to
       <section class="type-section">
         <h2>License Composition</h2>
         <div class="type-list">
-          {typeBreakdown.map(([type, count]) => (
-            <div class="type-row">
-              <span class="type-name">{type}</span>
-              <span class="type-count mono">{count}</span>
-            </div>
-          ))}
+          {
+            typeBreakdown.map(([type, count]) => (
+              <div class="type-row">
+                <span class="type-name">{type}</span>
+                <span class="type-count mono">{count}</span>
+              </div>
+            ))
+          }
         </div>
       </section>
 
@@ -102,22 +119,27 @@ if (town) taxRate = town.marijuanaTaxRate ? `${+(town.marijuanaTaxRate * 100).to
               </tr>
             </thead>
             <tbody>
-              {licenses.map(l => (
-                <tr>
-                  <td>
-                    <a href={`/mass-cannabis-archive/license/${l.LICENSE_NUMBER}`} class="business-link">
-                      {l.BUSINESS_NAME}
-                    </a>
-                  </td>
-                  <td class="small-text">{l.LICENSE_TYPE}</td>
-                  <td>
-                    <span class="status-tag" data-status={l.LICENSE_STATUS?.toLowerCase()}>
-                      {l.LICENSE_STATUS}
-                    </span>
-                  </td>
-                  <td class="mono">{l.ESTABLISHMENT_ZIP}</td>
-                </tr>
-              ))}
+              {
+                licenses.map((l) => (
+                  <tr>
+                    <td>
+                      <a
+                        href={`/mass-cannabis-archive/license/${l.LICENSE_NUMBER}`}
+                        class="business-link"
+                      >
+                        {l.BUSINESS_NAME}
+                      </a>
+                    </td>
+                    <td class="small-text">{l.LICENSE_TYPE}</td>
+                    <td>
+                      <span class="status-tag" data-status={l.LICENSE_STATUS?.toLowerCase()}>
+                        {l.LICENSE_STATUS}
+                      </span>
+                    </td>
+                    <td class="mono">{l.ESTABLISHMENT_ZIP}</td>
+                  </tr>
+                ))
+              }
             </tbody>
           </table>
         </div>
@@ -154,8 +176,14 @@ if (town) taxRate = town.marijuanaTaxRate ? `${+(town.marijuanaTaxRate * 100).to
     font-weight: 700;
     border-bottom: 2px solid var(--accent-color);
   }
-  h1 { font-size: var(--font-size-xl); margin: 0; }
-  .muted { color: var(--text-muted); font-weight: 400; }
+  h1 {
+    font-size: var(--font-size-xl);
+    margin: 0;
+  }
+  .muted {
+    color: var(--text-muted);
+    font-weight: 400;
+  }
 
   .stats-grid {
     display: grid;
@@ -220,14 +248,19 @@ if (town) taxRate = town.marijuanaTaxRate ? `${+(town.marijuanaTaxRate * 100).to
     padding: var(--space-1) 0;
     border-bottom: 1px solid var(--border-color);
   }
-  .mono { font-family: var(--font-mono); }
+  .mono {
+    font-family: var(--font-mono);
+  }
 
   .table-container {
     background: var(--surface-color);
     border: var(--border-width) solid var(--border-color);
     overflow-x: auto;
   }
-  table { width: 100%; border-collapse: collapse; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
   th {
     text-align: left;
     padding: var(--space-3) var(--space-4);
@@ -248,8 +281,13 @@ if (town) taxRate = town.marijuanaTaxRate ? `${+(town.marijuanaTaxRate * 100).to
     text-decoration: none;
     font-weight: 700;
   }
-  .business-link:hover { color: var(--accent-color); }
-  .small-text { font-size: var(--font-size-xs); color: var(--text-muted); }
+  .business-link:hover {
+    color: var(--accent-color);
+  }
+  .small-text {
+    font-size: var(--font-size-xs);
+    color: var(--text-muted);
+  }
 
   .status-tag {
     font-family: var(--font-mono);
@@ -258,9 +296,14 @@ if (town) taxRate = town.marijuanaTaxRate ? `${+(town.marijuanaTaxRate * 100).to
     border: 1px solid var(--border-color);
     text-transform: uppercase;
   }
-  .status-tag[data-status="active"] { border-color: #437a5b; color: #437a5b; }
+  .status-tag[data-status='active'] {
+    border-color: #437a5b;
+    color: #437a5b;
+  }
 
   @media (max-width: 900px) {
-    .content-grid { grid-template-columns: 1fr; }
+    .content-grid {
+      grid-template-columns: 1fr;
+    }
   }
 </style>

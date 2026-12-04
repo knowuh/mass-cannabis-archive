@@ -6,29 +6,26 @@ import path from 'node:path';
 
 export async function getStaticPaths() {
   const licenses = await getEnrichedLicenses();
-  
-  const licenseMap = new Map(licenses.map(l => [l.LICENSE_NUMBER, l]));
-  
+
+  const licenseMap = new Map(licenses.map((l) => [l.LICENSE_NUMBER, l]));
+
   const changelogDir = path.join(process.cwd(), 'data/changelog/by-license');
   let historicalLicenseNumbers = [];
   try {
     const files = await fs.readdir(changelogDir);
     historicalLicenseNumbers = files
-      .filter(file => file.endsWith('.jsonl'))
-      .map(file => file.replace('.jsonl', ''));
+      .filter((file) => file.endsWith('.jsonl'))
+      .map((file) => file.replace('.jsonl', ''));
   } catch (e) {
     console.error('Error reading changelogs:', e);
   }
 
-  const allLicenseNumbers = [...new Set([
-    ...licenseMap.keys(),
-    ...historicalLicenseNumbers
-  ])];
+  const allLicenseNumbers = [...new Set([...licenseMap.keys(), ...historicalLicenseNumbers])];
 
-  return allLicenseNumbers.map(ln => {
+  return allLicenseNumbers.map((ln) => {
     return {
       params: { license_number: ln },
-      props: { currentRecord: licenseMap.get(ln) || null }
+      props: { currentRecord: licenseMap.get(ln) || null },
     };
   });
 }
@@ -39,13 +36,17 @@ const { currentRecord } = Astro.props;
 // Read and parse JSONL if it exists
 let events = [];
 try {
-  const changelogPath = path.join(process.cwd(), 'data/changelog/by-license', `${license_number}.jsonl`);
+  const changelogPath = path.join(
+    process.cwd(),
+    'data/changelog/by-license',
+    `${license_number}.jsonl`,
+  );
   const content = await fs.readFile(changelogPath, 'utf-8');
   events = content
     .trim()
     .split('\n')
-    .filter(line => line.trim())
-    .map(line => JSON.parse(line))
+    .filter((line) => line.trim())
+    .map((line) => JSON.parse(line))
     .reverse(); // Newest first
 } catch (e) {
   // No historical logs yet
@@ -64,12 +65,25 @@ function formatType(type) {
 const statusGroups = [
   {
     title: 'License Lifecycle',
-    keys: ['LICENSE_STATUS', 'APPROVED_LICENSE_STAGE', 'COMMENCE_OPERATIONS_DATE', 'LIC_EXPIRATION_DATE', 'LIC_ORIGINAL_START_DATE']
+    keys: [
+      'LICENSE_STATUS',
+      'APPROVED_LICENSE_STAGE',
+      'COMMENCE_OPERATIONS_DATE',
+      'LIC_EXPIRATION_DATE',
+      'LIC_ORIGINAL_START_DATE',
+    ],
   },
   {
     title: 'Location & Contact',
-    keys: ['ESTABLISHMENT_ADDRESS_1', 'ESTABLISHMENT_CITY', 'ESTABLISHMENT_ZIP', 'ESTABLISHMENT_COUNTY', 'BUSINESS_EMAIL', 'BUSINESS_PHONE']
-  }
+    keys: [
+      'ESTABLISHMENT_ADDRESS_1',
+      'ESTABLISHMENT_CITY',
+      'ESTABLISHMENT_ZIP',
+      'ESTABLISHMENT_COUNTY',
+      'BUSINESS_EMAIL',
+      'BUSINESS_PHONE',
+    ],
+  },
 ];
 ---
 
@@ -78,7 +92,12 @@ const statusGroups = [
     <header class="history-header">
       <div class="nav-group">
         <a href="/mass-cannabis-archive/" class="back-link">← Back to Browser</a>
-        <a href="https://weed-hunter.com/" target="_blank" rel="noopener noreferrer" class="external-nav">Live Prices ↗</a>
+        <a
+          href="https://weed-hunter.com/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="external-nav">Live Prices ↗</a
+        >
       </div>
       <div class="title-group">
         <h1>{entityName}</h1>
@@ -86,83 +105,94 @@ const statusGroups = [
       </div>
     </header>
 
-    {currentRecord && (
-      <section class="current-status-section">
-        <h2>Current License Details</h2>
-        <div class="status-grid">
-          {statusGroups.map(group => {
-            const items = Object.entries(currentRecord)
-              .filter(([key, val]) => group.keys.includes(key) && val && val !== "N/A" && val !== "")
-              .sort((a, b) => group.keys.indexOf(a[0]) - group.keys.indexOf(b[0]));
-            
-            if (items.length === 0) return null;
+    {
+      currentRecord && (
+        <section class="current-status-section">
+          <h2>Current License Details</h2>
+          <div class="status-grid">
+            {statusGroups.map((group) => {
+              const items = Object.entries(currentRecord)
+                .filter(
+                  ([key, val]) => group.keys.includes(key) && val && val !== 'N/A' && val !== '',
+                )
+                .sort((a, b) => group.keys.indexOf(a[0]) - group.keys.indexOf(b[0]));
 
-            return (
-              <div class="status-group" key={group.title}>
-                <h3>{group.title}</h3>
-                <div class="group-items">
-                  {items.map(([key, value]) => (
-                    <div class="detail-item" key={key}>
-                      <div class="detail-key">{key.replace(/_/g, ' ')}</div>
-                      <div class="detail-value">{value}</div>
-                    </div>
-                  ))}
+              if (items.length === 0) return null;
+
+              return (
+                <div class="status-group" key={group.title}>
+                  <h3>{group.title}</h3>
+                  <div class="group-items">
+                    {items.map(([key, value]) => (
+                      <div class="detail-item" key={key}>
+                        <div class="detail-key">{key.replace(/_/g, ' ')}</div>
+                        <div class="detail-value">{value}</div>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-    )}
+              );
+            })}
+          </div>
+        </section>
+      )
+    }
 
     <section class="timeline-section">
       <h2>Transaction History</h2>
-      {events.length > 0 ? (
-        <div class="timeline">
-          {events.map((event, index) => (
-            <div class="timeline-item">
-              <div class="timeline-marker"></div>
-              <div class="timeline-content">
-                <div class="event-meta mono">
-                  <span class="event-date">{formatDate(event.ts)}</span>
-                  <span class="event-type">{formatType(event.type)}</span>
-                </div>
-                
-                <div class="event-details">
-                  {event.type === 'field_changed' && (
-                    <div class="field-change">
-                      <span class="field-name mono">{event.field.replace(/_/g, ' ')}</span>
-                      <div class="change-values">
-                        <span class="old-value">{event.old_value || 'None'}</span>
-                        <span class="arrow">→</span>
-                        <span class="new-value">{event.new_value}</span>
-                      </div>
-                    </div>
-                  )}
-                  
-                  {event.type === 'entity_added' && (
-                    <div class="entity-added">
-                      License first appeared in CCC dataset.
-                      {event.record && (
-                        <div class="initial-fields mono">
-                          {Object.entries(event.record).map(([k, v]) => (
-                            <div class="initial-field">{k}: {v}</div>
-                          ))}
+      {
+        events.length > 0 ? (
+          <div class="timeline">
+            {events.map((event, index) => (
+              <div class="timeline-item">
+                <div class="timeline-marker" />
+                <div class="timeline-content">
+                  <div class="event-meta mono">
+                    <span class="event-date">{formatDate(event.ts)}</span>
+                    <span class="event-type">{formatType(event.type)}</span>
+                  </div>
+
+                  <div class="event-details">
+                    {event.type === 'field_changed' && (
+                      <div class="field-change">
+                        <span class="field-name mono">{event.field.replace(/_/g, ' ')}</span>
+                        <div class="change-values">
+                          <span class="old-value">{event.old_value || 'None'}</span>
+                          <span class="arrow">→</span>
+                          <span class="new-value">{event.new_value}</span>
                         </div>
-                      )}
-                    </div>
-                  )}
+                      </div>
+                    )}
+
+                    {event.type === 'entity_added' && (
+                      <div class="entity-added">
+                        License first appeared in CCC dataset.
+                        {event.record && (
+                          <div class="initial-fields mono">
+                            {Object.entries(event.record).map(([k, v]) => (
+                              <div class="initial-field">
+                                {k}: {v}
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    )}
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
-        </div>
-      ) : (
-        <div class="no-history">
-          <p>No historical transaction records found for this entity.</p>
-          <p class="muted">The archive began tracking this license's evolution recently, or no state changes have occurred since the initial crawl.</p>
-        </div>
-      )}
+            ))}
+          </div>
+        ) : (
+          <div class="no-history">
+            <p>No historical transaction records found for this entity.</p>
+            <p class="muted">
+              The archive began tracking this license's evolution recently, or no state changes have
+              occurred since the initial crawl.
+            </p>
+          </div>
+        )
+      }
     </section>
   </div>
 </Layout>

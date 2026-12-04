@@ -49,10 +49,10 @@ export default function StatsDashboard({ data }: StatsDashboardProps) {
 
   useEffect(() => {
     const commonStyle = {
-      backgroundColor: "transparent",
-      color: "var(--text-base)",
-      fontFamily: "var(--font-mono)",
-      fontSize: "10px"
+      backgroundColor: 'transparent',
+      color: 'var(--text-base)',
+      fontFamily: 'var(--font-mono)',
+      fontSize: '10px',
     };
 
     const currencyFormat = (d: number) => {
@@ -69,27 +69,27 @@ export default function StatsDashboard({ data }: StatsDashboardProps) {
       style: commonStyle,
       marks: [
         Plot.rectY(data.licenseVelocity, {
-          x: d => new Date(d.date),
-          y: "count",
-          fill: "var(--accent-color)",
-          tip: true
+          x: (d) => new Date(d.date),
+          y: 'count',
+          fill: 'var(--accent-color)',
+          tip: true,
         }),
-        Plot.ruleY([0])
+        Plot.ruleY([0]),
       ],
-      x: { 
-        label: "Date →", 
+      x: {
+        label: 'Date →',
         grid: true,
-        ticks: "year", // Use yearly ticks or a sparse interval to avoid overlap
-        tickFormat: d => {
+        ticks: 'year', // Use yearly ticks or a sparse interval to avoid overlap
+        tickFormat: (d) => {
           const date = new Date(d);
           const mm = String(date.getMonth() + 1).padStart(2, '0');
           const yy = String(date.getFullYear()).slice(-2);
           return `${mm}/${yy}`;
-        }
+        },
       },
-      y: { label: "↑ New Licenses", grid: true },
+      y: { label: '↑ New Licenses', grid: true },
       width: velocityRef.current?.clientWidth || 800,
-      height: 300
+      height: 300,
     });
     velocityRef.current?.appendChild(velocityPlot);
 
@@ -98,19 +98,19 @@ export default function StatsDashboard({ data }: StatsDashboardProps) {
       style: commonStyle,
       marks: [
         Plot.barX(data.marketComposition, {
-          x: "count",
-          y: "type",
-          fill: "var(--accent-color)",
-          sort: { y: "x", reverse: true },
-          tip: true
+          x: 'count',
+          y: 'type',
+          fill: 'var(--accent-color)',
+          sort: { y: 'x', reverse: true },
+          tip: true,
         }),
-        Plot.ruleX([0])
+        Plot.ruleX([0]),
       ],
-      x: { label: "Count →", grid: true },
+      x: { label: 'Count →', grid: true },
       y: { label: null },
       width: typeRef.current?.clientWidth || 400,
       height: 400,
-      marginLeft: 180
+      marginLeft: 180,
     });
     typeRef.current?.appendChild(typePlot);
 
@@ -119,19 +119,19 @@ export default function StatsDashboard({ data }: StatsDashboardProps) {
       style: commonStyle,
       marks: [
         Plot.barX(data.parentConcentration, {
-          x: "count",
-          y: "name",
-          fill: "var(--accent-color)",
-          sort: { y: "-x" },
-          tip: true
+          x: 'count',
+          y: 'name',
+          fill: 'var(--accent-color)',
+          sort: { y: '-x' },
+          tip: true,
         }),
-        Plot.ruleX([0])
+        Plot.ruleX([0]),
       ],
-      x: { label: "Licenses →", grid: true },
+      x: { label: 'Licenses →', grid: true },
       y: { label: null },
       width: shareRef.current?.clientWidth || 400,
       height: 400,
-      marginLeft: 200
+      marginLeft: 200,
     });
     shareRef.current?.appendChild(sharePlot);
 
@@ -140,18 +140,18 @@ export default function StatsDashboard({ data }: StatsDashboardProps) {
       style: commonStyle,
       marks: [
         Plot.areaY(data.segmentSplit, {
-          x: d => new Date(d.date),
-          y: "total",
-          fill: "segment",
-          tip: true
+          x: (d) => new Date(d.date),
+          y: 'total',
+          fill: 'segment',
+          tip: true,
         }),
-        Plot.ruleY([0])
+        Plot.ruleY([0]),
       ],
-      x: { label: "Date →", grid: true },
-      y: { label: "↑ Monthly Revenue ($)", grid: true, tickFormat: currencyFormat },
-      color: { legend: true, scheme: "category10" },
+      x: { label: 'Date →', grid: true },
+      y: { label: '↑ Monthly Revenue ($)', grid: true, tickFormat: currencyFormat },
+      color: { legend: true, scheme: 'category10' },
       width: segmentRef.current?.clientWidth || 800,
-      height: 400
+      height: 400,
     });
     segmentRef.current?.appendChild(segmentPlot);
 
@@ -160,18 +160,18 @@ export default function StatsDashboard({ data }: StatsDashboardProps) {
       style: commonStyle,
       marks: [
         Plot.areaY(data.salesTrends, {
-          x: d => new Date(d.date),
-          y: "total",
-          fill: "category",
-          tip: true
+          x: (d) => new Date(d.date),
+          y: 'total',
+          fill: 'category',
+          tip: true,
         }),
-        Plot.ruleY([0])
+        Plot.ruleY([0]),
       ],
-      x: { label: "Date →", grid: true },
-      y: { label: "↑ Monthly Revenue ($)", grid: true, tickFormat: currencyFormat },
-      color: { legend: true, scheme: "tableau10" },
+      x: { label: 'Date →', grid: true },
+      y: { label: '↑ Monthly Revenue ($)', grid: true, tickFormat: currencyFormat },
+      color: { legend: true, scheme: 'tableau10' },
       width: salesRef.current?.clientWidth || 800,
-      height: 400
+      height: 400,
     });
     salesRef.current?.appendChild(salesPlot);
 
@@ -180,24 +180,24 @@ export default function StatsDashboard({ data }: StatsDashboardProps) {
       style: commonStyle,
       marks: [
         Plot.areaY(data.cumulativeSales, {
-          x: d => new Date(d.date),
-          y: "total",
-          fill: "var(--accent-color)",
+          x: (d) => new Date(d.date),
+          y: 'total',
+          fill: 'var(--accent-color)',
           fillOpacity: 0.2,
-          tip: true
+          tip: true,
         }),
         Plot.lineY(data.cumulativeSales, {
-          x: d => new Date(d.date),
-          y: "total",
-          stroke: "var(--accent-color)",
-          strokeWidth: 2
+          x: (d) => new Date(d.date),
+          y: 'total',
+          stroke: 'var(--accent-color)',
+          strokeWidth: 2,
         }),
-        Plot.ruleY([0])
+        Plot.ruleY([0]),
       ],
-      x: { label: "Date →", grid: true },
-      y: { label: "↑ Cumulative Revenue ($)", grid: true, tickFormat: currencyFormat },
+      x: { label: 'Date →', grid: true },
+      y: { label: '↑ Cumulative Revenue ($)', grid: true, tickFormat: currencyFormat },
       width: cumulativeRef.current?.clientWidth || 800,
-      height: 300
+      height: 300,
     });
     cumulativeRef.current?.appendChild(cumulativePlot);
 
@@ -206,19 +206,19 @@ export default function StatsDashboard({ data }: StatsDashboardProps) {
       style: commonStyle,
       marks: [
         Plot.barX(data.categoryMix, {
-          x: "total",
-          y: "category",
-          fill: "var(--accent-color)",
-          sort: { y: "-x" },
-          tip: true
+          x: 'total',
+          y: 'category',
+          fill: 'var(--accent-color)',
+          sort: { y: '-x' },
+          tip: true,
         }),
-        Plot.ruleX([0])
+        Plot.ruleX([0]),
       ],
-      x: { label: "Total Revenue ($) →", grid: true, tickFormat: currencyFormat },
+      x: { label: 'Total Revenue ($) →', grid: true, tickFormat: currencyFormat },
       y: { label: null },
       width: mixRef.current?.clientWidth || 400,
       height: 400,
-      marginLeft: 180
+      marginLeft: 180,
     });
     mixRef.current?.appendChild(mixPlot);
 
@@ -227,17 +227,17 @@ export default function StatsDashboard({ data }: StatsDashboardProps) {
       style: commonStyle,
       marks: [
         Plot.barY(data.taxEstimates, {
-          x: "label",
-          y: "value",
-          fill: "var(--accent-color)",
-          tip: true
+          x: 'label',
+          y: 'value',
+          fill: 'var(--accent-color)',
+          tip: true,
         }),
-        Plot.ruleY([0])
+        Plot.ruleY([0]),
       ],
       x: { label: null },
-      y: { label: "↑ Estimated Revenue ($)", grid: true, tickFormat: currencyFormat },
+      y: { label: '↑ Estimated Revenue ($)', grid: true, tickFormat: currencyFormat },
       width: taxRef.current?.clientWidth || 400,
-      height: 300
+      height: 300,
     });
     taxRef.current?.appendChild(taxPlot);
 
@@ -246,24 +246,24 @@ export default function StatsDashboard({ data }: StatsDashboardProps) {
       style: commonStyle,
       marks: [
         Plot.lineY(data.priceTrends, {
-          x: d => new Date(d.date),
-          y: "price",
-          stroke: "var(--accent-color)",
-          marker: "circle",
-          tip: true
+          x: (d) => new Date(d.date),
+          y: 'price',
+          stroke: 'var(--accent-color)',
+          marker: 'circle',
+          tip: true,
         }),
         Plot.areaY(data.priceTrends, {
-          x: d => new Date(d.date),
-          y: "price",
-          fill: "var(--accent-color)",
-          fillOpacity: 0.1
+          x: (d) => new Date(d.date),
+          y: 'price',
+          fill: 'var(--accent-color)',
+          fillOpacity: 0.1,
         }),
-        Plot.ruleY([0])
+        Plot.ruleY([0]),
       ],
-      x: { label: "Date →", grid: true },
-      y: { label: "↑ Price / Gram ($)", grid: true },
+      x: { label: 'Date →', grid: true },
+      y: { label: '↑ Price / Gram ($)', grid: true },
       width: priceRef.current?.clientWidth || 800,
-      height: 300
+      height: 300,
     });
     priceRef.current?.appendChild(pricePlot);
 
@@ -272,19 +272,19 @@ export default function StatsDashboard({ data }: StatsDashboardProps) {
       style: commonStyle,
       marks: [
         Plot.barY(data.raceData, {
-          x: "race",
-          y: "total",
-          fill: "var(--accent-color)",
-          sort: { x: "-y" },
-          tip: true
+          x: 'race',
+          y: 'total',
+          fill: 'var(--accent-color)',
+          sort: { x: '-y' },
+          tip: true,
         }),
-        Plot.ruleY([0])
+        Plot.ruleY([0]),
       ],
       x: { label: null, tickRotate: -45 },
-      y: { label: "↑ Total Agents", grid: true },
+      y: { label: '↑ Total Agents', grid: true },
       width: raceRef.current?.clientWidth || 400,
       height: 350,
-      marginBottom: 100
+      marginBottom: 100,
     });
     raceRef.current?.appendChild(racePlot);
 
@@ -293,19 +293,19 @@ export default function StatsDashboard({ data }: StatsDashboardProps) {
       style: commonStyle,
       marks: [
         Plot.barY(data.genderData, {
-          x: "gender",
-          y: "total",
-          fill: "var(--accent-color)",
-          sort: { x: "-y" },
-          tip: true
+          x: 'gender',
+          y: 'total',
+          fill: 'var(--accent-color)',
+          sort: { x: '-y' },
+          tip: true,
         }),
-        Plot.ruleY([0])
+        Plot.ruleY([0]),
       ],
       x: { label: null, tickRotate: -45 },
       y: { label: null, grid: true },
       width: genderRef.current?.clientWidth || 400,
       height: 350,
-      marginBottom: 100
+      marginBottom: 100,
     });
     genderRef.current?.appendChild(genderPlot);
 
@@ -327,57 +327,77 @@ export default function StatsDashboard({ data }: StatsDashboardProps) {
   return (
     <div class="stats-grid">
       <section class="stat-card">
-        <h3>Cumulative Market Revenue <span class="mono">(All-Time Total)</span></h3>
+        <h3>
+          Cumulative Market Revenue <span class="mono">(All-Time Total)</span>
+        </h3>
         <div ref={cumulativeRef} class="plot-container"></div>
       </section>
 
       <div class="stat-row">
         <section class="stat-card">
-          <h3>Product Category Trends <span class="mono">(Monthly Revenue)</span></h3>
+          <h3>
+            Product Category Trends <span class="mono">(Monthly Revenue)</span>
+          </h3>
           <div ref={salesRef} class="plot-container"></div>
         </section>
 
         <section class="stat-card">
-          <h3>Market Product Mix <span class="mono">(All-Time Total)</span></h3>
+          <h3>
+            Market Product Mix <span class="mono">(All-Time Total)</span>
+          </h3>
           <div ref={mixRef} class="plot-container"></div>
         </section>
       </div>
 
       <section class="stat-card">
-        <h3>Estimated Tax Revenue <span class="mono">(Rough Estimate, All-Time)</span></h3>
+        <h3>
+          Estimated Tax Revenue <span class="mono">(Rough Estimate, All-Time)</span>
+        </h3>
         <div ref={taxRef} class="plot-container"></div>
         <TaxFootnote />
       </section>
 
       <section class="stat-card">
-        <h3>Price Trends <span class="mono">(Statewide Avg Retail Price/Gram)</span></h3>
+        <h3>
+          Price Trends <span class="mono">(Statewide Avg Retail Price/Gram)</span>
+        </h3>
         <div ref={priceRef} class="plot-container"></div>
       </section>
 
       <div class="stat-row">
         <section class="stat-card">
-          <h3>Workforce Race/Ethnicity <span class="mono">(Self-Reported)</span></h3>
+          <h3>
+            Workforce Race/Ethnicity <span class="mono">(Self-Reported)</span>
+          </h3>
           <div ref={raceRef} class="plot-container"></div>
         </section>
 
         <section class="stat-card">
-          <h3>Workforce Gender <span class="mono">(Self-Reported)</span></h3>
+          <h3>
+            Workforce Gender <span class="mono">(Self-Reported)</span>
+          </h3>
           <div ref={genderRef} class="plot-container"></div>
         </section>
       </div>
 
       <section class="stat-card">
-        <h3>Market Segment Split <span class="mono">(Monthly Revenue)</span></h3>
+        <h3>
+          Market Segment Split <span class="mono">(Monthly Revenue)</span>
+        </h3>
         <div ref={segmentRef} class="plot-container"></div>
       </section>
 
       <section class="stat-card">
-        <h3>Market Composition <span class="mono">(By License Type)</span></h3>
+        <h3>
+          Market Composition <span class="mono">(By License Type)</span>
+        </h3>
         <div ref={typeRef} class="plot-container"></div>
       </section>
 
       <section class="stat-card">
-        <h3>License Velocity <span class="mono">(Commence Operations)</span></h3>
+        <h3>
+          License Velocity <span class="mono">(Commence Operations)</span>
+        </h3>
         <div ref={velocityRef} class="plot-container"></div>
       </section>
 

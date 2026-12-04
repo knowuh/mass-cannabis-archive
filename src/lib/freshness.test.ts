@@ -12,6 +12,9 @@ describe('dataFreshness', () => {
   });
 
   it('says unknown when there is no data', () => {
-    expect(dataFreshness([], '')).toEqual({ salesThrough: 'unknown', lastLicenseChange: 'unknown' });
+    expect(dataFreshness([], '')).toEqual({
+      salesThrough: 'unknown',
+      lastLicenseChange: 'unknown',
+    });
   });
 });

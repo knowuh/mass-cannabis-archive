@@ -10,5 +10,5 @@ export default defineConfig({
   // Adjust if this is the repo name
   base: '/mass-cannabis-archive',
 
-  integrations: [preact(), sitemap()]
+  integrations: [preact(), sitemap()],
 });

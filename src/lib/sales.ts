@@ -13,7 +13,8 @@ export interface SegmentTotal {
 
 export const amount = (row: SaleRow): number => parseFloat(row.TOTAL_$ ?? '') || 0;
 
-export const sumSales = (rows: SaleRow[]): number => rows.reduce((sum, row) => sum + amount(row), 0);
+export const sumSales = (rows: SaleRow[]): number =>
+  rows.reduce((sum, row) => sum + amount(row), 0);
 
 function monthlyTotals(rows: SaleRow[]): Map<string, number> {
   const totals = new Map<string, number>();
