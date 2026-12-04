@@ -53,7 +53,7 @@ const parentConcentration = Object.entries(
       return acc;
     }, {}),
 )
-  .map(([ein, data]) => ({ name: data.name, count: data.count }))
+  .map(([, data]) => ({ name: data.name, count: data.count }))
   .sort((a, b) => b.count - a.count)
   .slice(0, 10);
 
@@ -288,6 +288,7 @@ const aggregatedData = {
     .stats-main {
       grid-template-columns: 1fr;
     }
+
     .stats-sidebar {
       position: static;
     }

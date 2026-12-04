@@ -9,7 +9,7 @@
   --hover-color: #edece0;
   --stripe-color: #f9f8f0;
   --selection-bg: var(--accent-color);
-  --selection-text: #ffffff;
+  --selection-text: #fff;
 
   /* Typography - Families */
   --font-sans: 'Geist Sans', system-ui, sans-serif;
@@ -54,7 +54,7 @@
   --hover-color: #2d3135;
   --stripe-color: #121315;
   --selection-bg: var(--accent-color);
-  --selection-text: #000000;
+  --selection-text: #000;
 }
 
 body {

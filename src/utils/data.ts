@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 
 /** The CCC publishes city names in upper case; "WEST SPRINGFIELD" -> "West Springfield". */
-export function toTitleCase(name: string): string {
+function toTitleCase(name: string): string {
   if (name !== name.toUpperCase()) return name;
   return name
     .toLowerCase()

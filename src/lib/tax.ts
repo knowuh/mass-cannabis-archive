@@ -1,5 +1,5 @@
 /** Rough statewide cannabis tax estimate. Rates: https://masscannabiscontrol.com/taxes-and-fees */
-export const TAX_RATES = {
+const TAX_RATES = {
   stateExcise: 0.1075,
   stateSales: 0.0625,
   localMaximum: 0.03,

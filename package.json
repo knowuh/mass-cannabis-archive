@@ -2,7 +2,6 @@
   "name": "mass-cannabis-archive",
   "version": "1.0.0",
   "description": "A version-controlled repository tracking the evolution of the MA cannabis market. This project snapshots public data from the Cannabis Control Commission (CCC) to provide a longitudinal history of licenses, ownership, and pricing.",
-  "main": "index.js",
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
@@ -10,7 +9,17 @@
     "preview": "astro preview",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
-    "astro": "astro"
+    "astro": "astro",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint .",
+    "lint:css": "stylelint \"src/**/*.{css,astro}\"",
+    "typecheck": "astro check",
+    "check:data": "vitest run -c vitest.data.config.ts",
+    "check:dead": "knip",
+    "verify:fast": "npm run format:check && npm run lint && npm run lint:css && npm run check:dead && npm run test:coverage",
+    "verify": "npm run verify:fast && npm run check:data && npm run build",
+    "hooks:install": "git config core.hooksPath .githooks"
   },
   "keywords": [],
   "author": "",
@@ -44,5 +53,6 @@
     "typescript-eslint": "^8.74.0",
     "vitest": "^3.2.7",
     "zod": "^3.25.76"
-  }
+  },
+  "type": "module"
 }

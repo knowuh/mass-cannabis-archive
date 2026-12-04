@@ -154,16 +154,19 @@ const commenceCount = licenses.filter((l) => l.COMMENCE_OPS === 'Yes').length;
     margin: 0 auto;
     padding: var(--space-4) 0;
   }
+
   .county-header {
     margin-bottom: var(--space-8);
     border-bottom: var(--border-width) solid var(--border-color);
     padding-bottom: var(--space-4);
   }
+
   .sub-nav {
     display: flex;
     gap: var(--space-6);
     margin-bottom: var(--space-4);
   }
+
   .nav-link {
     font-family: var(--font-mono);
     font-size: var(--font-size-xs);
@@ -171,15 +174,18 @@ const commenceCount = licenses.filter((l) => l.COMMENCE_OPS === 'Yes').length;
     color: var(--text-muted);
     text-decoration: none;
   }
+
   .nav-link.active {
     color: var(--accent-color);
     font-weight: 700;
     border-bottom: 2px solid var(--accent-color);
   }
+
   h1 {
     font-size: var(--font-size-xl);
     margin: 0;
   }
+
   .muted {
     color: var(--text-muted);
     font-weight: 400;
@@ -191,18 +197,21 @@ const commenceCount = licenses.filter((l) => l.COMMENCE_OPS === 'Yes').length;
     gap: var(--space-4);
     margin-bottom: var(--space-8);
   }
+
   .stat-card {
     background: var(--surface-color);
     border: var(--border-width) solid var(--border-color);
     padding: var(--space-6);
     text-align: center;
   }
+
   .stat-value {
     font-family: var(--font-mono);
     font-size: var(--font-size-xl);
     color: var(--accent-color);
     line-height: 1;
   }
+
   .stat-label {
     font-family: var(--font-mono);
     font-size: var(--font-size-xs);
@@ -238,6 +247,7 @@ const commenceCount = licenses.filter((l) => l.COMMENCE_OPS === 'Yes').length;
     flex-direction: column;
     gap: var(--space-2);
   }
+
   .type-row {
     display: flex;
     justify-content: space-between;
@@ -251,6 +261,7 @@ const commenceCount = licenses.filter((l) => l.COMMENCE_OPS === 'Yes').length;
     grid-template-columns: 1fr 1fr;
     gap: var(--space-1) var(--space-4);
   }
+
   .city-link {
     color: var(--text-base);
     text-decoration: none;
@@ -258,6 +269,7 @@ const commenceCount = licenses.filter((l) => l.COMMENCE_OPS === 'Yes').length;
     padding: var(--space-1) 0;
     border-bottom: 1px dotted var(--border-color);
   }
+
   .city-link:hover {
     color: var(--accent-color);
     border-bottom-style: solid;
@@ -272,10 +284,12 @@ const commenceCount = licenses.filter((l) => l.COMMENCE_OPS === 'Yes').length;
     border: var(--border-width) solid var(--border-color);
     overflow-x: auto;
   }
+
   table {
     width: 100%;
     border-collapse: collapse;
   }
+
   th {
     text-align: left;
     padding: var(--space-3) var(--space-4);
@@ -286,19 +300,23 @@ const commenceCount = licenses.filter((l) => l.COMMENCE_OPS === 'Yes').length;
     color: var(--text-muted);
     border-bottom: var(--border-width) solid var(--border-color);
   }
+
   td {
     padding: var(--space-3) var(--space-4);
     border-bottom: 1px solid var(--border-color);
     font-size: var(--font-size-sm);
   }
+
   .business-link {
     color: var(--text-base);
     text-decoration: none;
     font-weight: 700;
   }
+
   .business-link:hover {
     color: var(--accent-color);
   }
+
   .small-text {
     font-size: var(--font-size-xs);
     color: var(--text-muted);
@@ -309,6 +327,7 @@ const commenceCount = licenses.filter((l) => l.COMMENCE_OPS === 'Yes').length;
     text-decoration: none;
     border-bottom: 1px dotted var(--border-color);
   }
+
   .geo-link:hover {
     color: var(--accent-color);
     border-bottom-style: solid;
@@ -321,6 +340,7 @@ const commenceCount = licenses.filter((l) => l.COMMENCE_OPS === 'Yes').length;
     border: 1px solid var(--border-color);
     text-transform: uppercase;
   }
+
   .status-tag[data-status='active'] {
     border-color: #437a5b;
     color: #437a5b;

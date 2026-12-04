@@ -48,7 +48,7 @@ try {
     .filter((line) => line.trim())
     .map((line) => JSON.parse(line))
     .reverse(); // Newest first
-} catch (e) {
+} catch {
   // No historical logs yet
 }
 
@@ -143,7 +143,7 @@ const statusGroups = [
       {
         events.length > 0 ? (
           <div class="timeline">
-            {events.map((event, index) => (
+            {events.map((event) => (
               <div class="timeline-item">
                 <div class="timeline-marker" />
                 <div class="timeline-content">

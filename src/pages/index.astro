@@ -363,7 +363,7 @@ const { salesThrough, lastLicenseChange } = dataFreshness(
   :global(.status-tag[data-status='active']) {
     border-color: #437a5b;
     color: #437a5b;
-    background: rgba(67, 122, 91, 0.1);
+    background: rgb(67 122 91 / 10%);
   }
 
   :global(.status-tag[data-status='surrendered']),
@@ -371,7 +371,7 @@ const { salesThrough, lastLicenseChange } = dataFreshness(
   :global(.status-tag[data-status='revoked']) {
     border-color: #b91c1c;
     color: #b91c1c;
-    background: rgba(185, 28, 28, 0.1);
+    background: rgb(185 28 28 / 10%);
   }
 
   :global(.type-cell) {
@@ -440,8 +440,7 @@ const { salesThrough, lastLicenseChange } = dataFreshness(
 
   :global(.details-content) {
     padding: var(--space-4) var(--space-6);
-    overflow-y: auto;
-    overflow-x: hidden;
+    overflow: hidden auto;
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
     gap: var(--space-3) var(--space-6);
@@ -500,7 +499,7 @@ const { salesThrough, lastLicenseChange } = dataFreshness(
   :global(.detail-value) {
     font-size: var(--font-size-base);
     line-height: 1.2;
-    word-break: break-word;
+    overflow-wrap: anywhere;
     color: var(--text-base);
   }
 
@@ -523,12 +522,15 @@ const { salesThrough, lastLicenseChange } = dataFreshness(
     :global(.search-box) {
       flex-direction: column;
     }
+
     :global(.details-pane) {
       height: 250px;
     }
+
     :global(.details-content) {
       grid-template-columns: 1fr;
     }
+
     :global(.group-items) {
       grid-template-columns: 1fr;
     }

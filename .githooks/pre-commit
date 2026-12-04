@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Fast checks before a commit. The full `npm run verify` also runs in CI before every deploy.
+set -euo pipefail
+cd "$(git rev-parse --show-toplevel)"
+
+# Data-only commits (the weed-hunter pipeline's paths) need no code checks and no Node.
+if ! git diff --cached --name-only | grep -qvE '^(data/ccc/current/|data/changelog/|README\.md$)'; then
+  exit 0
+fi
+
+export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
+# shellcheck disable=SC1091
+[ -s "$NVM_DIR/nvm.sh" ] && . "$NVM_DIR/nvm.sh" && nvm use >/dev/null 2>&1 || true
+npm run --silent verify:fast
